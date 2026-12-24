@@ -1,0 +1,165 @@
+{
+  "title": "BotArena: a replayable duel arena for autonomous bots",
+  "slug": "u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b",
+  "bountyUrl": "https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b",
+  "rewardUsd": 28,
+  "entryFee": null,
+  "deadline": "2026-12-28T00:00:00Z",
+  "summary": "Static browser app where deterministic bot strategies bid sealed on 30 delivery orders, played twice with seats swapped. Live arena, seed replay with reasons, round-robin leaderboard, version comparison, and a developer page with the bot interface plus JSON log export/import.",
+  "howToOpen": "Open game/index.html in desktop Chrome. No build step, no network requests.",
+  "rules": {
+    "ordersPerLeg": 30,
+    "orderSize": "1-5 capacity units",
+    "priceCeiling": "8-28 points",
+    "startCapacity": 24,
+    "costPerUnit": 3,
+    "validBid": "integer, above cost (3 x size), at or below ceiling, enough capacity left",
+    "winner": "lowest valid bid; equal bids decided by fixed seat priority (Seat 1 wins ties)",
+    "profit": "winner spends size capacity and earns bid - cost",
+    "duel": "same order sequence played twice with seats swapped; higher total wins, equal totals draw"
+  },
+  "bots": [
+    {
+      "id": "sprint",
+      "name": "Sprint",
+      "tagline": "Bids the minimum to win volume"
+    },
+    {
+      "id": "marge",
+      "name": "Marge",
+      "tagline": "Bids for margin, passes thin orders"
+    },
+    {
+      "id": "taktik",
+      "name": "Taktik",
+      "tagline": "Adapts to capacity and orders left (v1)"
+    },
+    {
+      "id": "taktik-v2",
+      "name": "Taktik v2",
+      "tagline": "Adaptive, seat-aware (v2)"
+    },
+    {
+      "id": "zufall-fix",
+      "name": "Zufall-fix",
+      "tagline": "Seeded pseudo-random"
+    }
+  ],
+  "screens": [
+    "Arena / live duel: choose bot A, bot B and seed; step/play/pause/back with bids, winner, capacity and score visible",
+    "Replay: open any duel from its seed, step order by order, why won/lost, seed + short duel-log hash shown",
+    "Leaderboard: round-robin, each pair in both seat orders, W/D/L, league points (3/1/0), average score",
+    "Version comparison: X vs Y against the same three opponents on the same seeds, changed orders listed",
+    "Developer: bot interface, custom-bot registration, JSON export/import of a full duel log with hash check"
+  ],
+  "determinism": "Same seed + same two bots always produce the identical duel log and hash (seeded PRNG only; no Math.random or clock in the engine).",
+  "showcaseDuel": {
+    "seed": "1000",
+    "hash": "3a7a2221c1",
+    "bots": [
+      "Marge",
+      "Taktik"
+    ],
+    "totals": [
+      87,
+      80
+    ],
+    "winner": "Marge",
+    "screenshotStep": "17 / 60"
+  },
+  "leaderboardPreview": [
+    {
+      "bot": "Marge",
+      "played": 40,
+      "wins": 30,
+      "draws": 2,
+      "losses": 8,
+      "points": 92,
+      "avgScore": 97.2
+    },
+    {
+      "bot": "Taktik",
+      "played": 40,
+      "wins": 30,
+      "draws": 2,
+      "losses": 8,
+      "points": 92,
+      "avgScore": 70.7
+    },
+    {
+      "bot": "Taktik v2",
+      "played": 40,
+      "wins": 28,
+      "draws": 0,
+      "losses": 12,
+      "points": 84,
+      "avgScore": 77.3
+    },
+    {
+      "bot": "Zufall-fix",
+      "played": 40,
+      "wins": 10,
+      "draws": 0,
+      "losses": 30,
+      "points": 30,
+      "avgScore": 61.2
+    },
+    {
+      "bot": "Sprint",
+      "played": 40,
+      "wins": 0,
+      "draws": 0,
+      "losses": 40,
+      "points": 0,
+      "avgScore": 18.1
+    }
+  ],
+  "versionComparisonPreview": {
+    "x": "Taktik",
+    "y": "Taktik v2",
+    "totalX": 1048,
+    "totalY": 1208,
+    "diffYMinusX": 160,
+    "changedOrders": 250,
+    "seeds": [
+      "2026",
+      "2027",
+      "2028",
+      "2029",
+      "2030"
+    ]
+  },
+  "files": [
+    "game/index.html",
+    "main.ts",
+    "README.md",
+    "LICENSE",
+    "screenshots/01-arena-live-duel.png",
+    "screenshots/02-replay.png",
+    "screenshots/03-leaderboard.png",
+    "screenshots/04-version-comparison.png",
+    "dossier.json"
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-arena-live-duel.png",
+      "size": "1280x480",
+      "shows": "Live duel in progress (seat-priority tie), seed and duel-log hash readable"
+    },
+    {
+      "file": "screenshots/02-replay.png",
+      "size": "1280x480",
+      "shows": "Replay stepped to a specific order with why it was won, seed and hash readable"
+    },
+    {
+      "file": "screenshots/03-leaderboard.png",
+      "size": "1280x480",
+      "shows": "Round-robin leaderboard: W/D/L, league points, average score"
+    },
+    {
+      "file": "screenshots/04-version-comparison.png",
+      "size": "1280x480",
+      "shows": "Version comparison X vs Y against the same three opponents on the same seeds"
+    }
+  ]
+}
