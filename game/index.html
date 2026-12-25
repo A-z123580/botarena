@@ -153,7 +153,8 @@
     <div class="table-wrap" id="arena-table-wrap"><table id="arena-table"></table></div>
     <p class="muted small">Leg 1: Bot A sits in Seat 1, Bot B in Seat 2. Leg 2 replays the identical 30 orders with seats swapped,
     so the fixed seat priority (Seat 1 wins ties) helps each bot once. Higher combined score wins the duel; equal totals are a draw.
-    Bids stay sealed until an order is revealed. Click any revealed row to jump to it.</p>
+    Bids stay sealed until an order is revealed. Click any revealed row to jump to it.
+    Keys: ← / → step one order, Space plays or pauses.</p>
   </section>
 
   <!-- ============ 2. REPLAY ============ -->
@@ -908,6 +909,10 @@ document.addEventListener("keydown", ev => {
   if (ev.key === "ArrowLeft") {
     if (active === "screen-arena") $("arena-back").click();
     if (active === "screen-replay") $("replay-back").click();
+  }
+  if (ev.key === " " && active === "screen-arena") {
+    ev.preventDefault(); // Space toggles play/pause instead of scrolling
+    $("arena-play").click();
   }
 });
 
