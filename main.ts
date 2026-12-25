@@ -163,12 +163,12 @@ class Canvas {
     return yy;
   }
   header(title, subtitle) {
-    this.fillRect(0, 0, W, 64, COL.panel2);
-    this.fillRect(0, 64, W, 3, COL.accent2);
-    this.text("BOT", 28, 14, 5, COL.accent);
-    this.text("ARENA", 28 + this.textWidth("BOT", 5) + 6, 14, 5, COL.accent2);
-    this.text(title, 300, 16, 4, COL.text);
-    if (subtitle) this.text(subtitle, 300, 46, 2, COL.muted);
+    this.fillRect(0, 0, W, 74, COL.panel2);
+    this.fillRect(0, 74, W, 3, COL.accent2);
+    this.text("BOT", 28, 16, 5, COL.accent);
+    this.text("ARENA", 28 + this.textWidth("BOT", 5) + 6, 16, 5, COL.accent2);
+    this.text(title, 300, 10, 4, COL.text);
+    if (subtitle) this.text(subtitle, 300, 48, 2, COL.muted);
   }
   toPng() {
     const raw = Buffer.alloc((W * 4 + 1) * H);
@@ -267,8 +267,8 @@ function shotArena(log, idx) {
   cv.panel(440, 122, 400, 300, COL.line);
   cv.textCenter("LEG " + (entry.leg + 1) + " OF 2", 640, 142, 2, COL.muted);
   cv.textCenter("ORDER " + (entry.orderIndex + 1) + " / 30", 640, 166, 5, COL.text);
-  cv.textCenter("SIZE " + entry.size + "  CEILING " + entry.ceiling, 640, 212, 3, COL.accent);
-  cv.textCenter("COST " + entry.cost, 640, 238, 3, COL.accent);
+  cv.textCenter("SIZE " + entry.size + "  CEILING " + entry.ceiling, 640, 214, 3, COL.accent);
+  cv.textCenter("COST " + entry.cost, 640, 246, 3, COL.accent);
   cv.wrapped(entry.reason, 466, 282, 2, COL.text, 30, 8);
   cv.bar(466, 376, 348, 10, idx / 60, COL.accent2);
   cv.textCenter(idx + " / 60 ORDERS REVEALED", 640, 396, 2, COL.muted);
